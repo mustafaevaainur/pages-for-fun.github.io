@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Порча на понос 💩</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0d0a06;
+            background-image:
+                radial-gradient(circle at 20% 30%, #1a2410 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #1f2a0e 0%, transparent 45%),
+                radial-gradient(circle at 50% 120%, #2a1f0a 0%, transparent 60%),
+                repeating-linear-gradient(45deg, #0a0805 0px, #0a0805 2px, #100c07 2px, #100c07 4px);
+            background-blend-mode: overlay, overlay, overlay, normal;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 1rem;
+        }
+
+        /* 💩💩💩 СЛОЙ С ФОНОВЫМИ КАКАШКАМИ 💩💩💩 */
+        .poop-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0.28;
+            filter: drop-shadow(0 0 4px #000) blur(0.4px);
+        }
+
+        .bg-poop {
+            position: absolute;
+            font-size: 2.2rem;
+            user-select: none;
+            color: #5e3e1e;
+            text-shadow: 1px 1px 0 #000;
+            opacity: 0.8;
+            transform-origin: center;
+            animation: bgFloat 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        /* Основная карточка */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(18, 12, 6, 0.94);
+            backdrop-filter: blur(6px);
+            border: 3px solid #9e7a4a;
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.9), inset 0 2px 8px rgba(255, 200, 120, 0.25);
+            padding: 2.5rem 2.8rem;
+            width: 520px;
+            max-width: 92vw;
+            text-align: center;
+            color: #f5e7d3;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            text-shadow: 4px 4px 0 #1f1204, 0 0 20px #a56b2a;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        h1 span {
+            font-size: 3rem;
+            filter: drop-shadow(2px 6px 6px black);
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #d4b48c;
+            font-style: italic;
+            border-bottom: 2px dashed #8b6b3f;
+            padding-bottom: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e9cfaa;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #1a0f04;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 22px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            border: 3px solid #b48b4b;
+            background: #1f160c;
+            color: #f0ddc2;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.2s;
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.9), 0 0 15px #4f3817;
+            letter-spacing: 1px;
+        }
+
+        input:focus {
+            border-color: #f5c542;
+            background: #2a1f10;
+            box-shadow: 0 0 25px #c49a3c, inset 0 4px 10px black;
+        }
+
+        input::placeholder {
+            color: #9e7e52;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        button {
+            background: #6b3512;
+            background-image: radial-gradient(circle at 20% 30%, #c97e3e, #4e2308);
+            border: none;
+            border-radius: 60px;
+            padding: 20px 30px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff5e6;
+            text-shadow: 3px 3px 0 #2e1804;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #2e1804, 0 20px 30px rgba(0, 0, 0, 0.8);
+            transition: all 0.07s ease;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        button:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #2e1804, 0 15px 25px rgba(0, 0, 0, 0.8);
+        }
+
+        button span {
+            font-size: 2.2rem;
+            filter: drop-shadow(2px 4px 2px black);
+            flex-shrink: 0;
+        }
+
+        /* Имя, встроенное в кнопку после нажатия */
+        .victim-name {
+            display: inline-block;
+            max-width: 100%;
+            word-break: break-word;
+            animation: namePop 0.35s ease;
+        }
+
+        @keyframes namePop {
+            0% { transform: scale(0.6); opacity: 0; }
+            70% { transform: scale(1.15); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 💩 Летящие какашки */
+        .poop {
+            position: fixed;
+            top: -80px;
+            font-size: 3rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+            filter: drop-shadow(2px 8px 8px rgba(0, 0, 0, 0.8));
+            will-change: transform;
+            line-height: 1;
+            transform-origin: center;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.3);
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ФОНОВЫЙ СЛОЙ ИЗ КАКАШЕК -->
+    <div class="poop-background" id="poopBackground"></div>
+
+    <div class="card">
+        <h1>
+            <span>💩</span> ПОРЧА <span>💩</span>
+        </h1>
+        <div class="sub">на понос • чёрная магия</div>
+
+        <div class="input-group">
+            <label for="victimName">ИМЯ ЧЕЛОВЕКА:</label>
+            <input type="text" id="victimName" placeholder="Введите имя..." value="Иван" autocomplete="off">
+        </div>
+
+        <button id="castBtn">
+            <span></span> НАСЛАТЬ ПОРЧУ <span></span>
+        </button>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- 1. ФОН КАКАШКАМИ ----------
+            const bgContainer = document.getElementById('poopBackground');
+            const BG_POOP_COUNT = 90;
+            const bgEmojis = ['💩', '💩', '💩', '🚽', '🧻', '💩', '💩', '💩', '💩', '💩', '🪠', '💩', '💩', '💩'];
+
+            for (let i = 0; i < BG_POOP_COUNT; i++) {
+                const poop = document.createElement('div');
+                poop.className = 'bg-poop';
+                poop.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+
+                const size = 1.2 + Math.random() * 3.3;
+                poop.style.fontSize = size + 'rem';
+                poop.style.left = (Math.random() * 98) + 'vw';
+                poop.style.top = (Math.random() * 98) + 'vh';
+
+                const rotate = Math.random() * 360 - 180;
+                poop.style.transform = `rotate(${rotate}deg)`;
+                poop.style.opacity = 0.2 + Math.random() * 0.6;
+                poop.style.animationDelay = (Math.random() * 6) + 's';
+                poop.style.animationDuration = (8 + Math.random() * 10) + 's';
+
+                const hue = 20 + Math.random() * 25;
+                poop.style.color = `hsl(${hue}, 45%, ${25 + Math.random() * 20}%)`;
+
+                bgContainer.appendChild(poop);
+            }
+
+            // ---------- 2. ЛОГИКА ПОРЧИ ----------
+            const castBtn = document.getElementById('castBtn');
+            const nameInput = document.getElementById('victimName');
+            let cursed = false; // флаг: была ли уже наложена порча
+
+            const poopEmojis = ['💩', '💩', '💩', '🚽', '🧻', '💩', '💩', '💩', '💩', '💩', '🪠', '💩', '💩', '💩', '💩', '💩', '💩', '💩', '💩', '💩'];
+
+            function createPoop() {
+                const poop = document.createElement('div');
+                poop.className = 'poop';
+                poop.textContent = poopEmojis[Math.floor(Math.random() * poopEmojis.length)];
+
+                const size = 2 + Math.random() * 3.5;
+                poop.style.fontSize = size + 'rem';
+                poop.style.left = (Math.random() * 100) + 'vw';
+
+                const duration = 1.8 + Math.random() * 2.8;
+                poop.style.animationDuration = duration + 's';
+                poop.style.animationDelay = (Math.random() * 0.3) + 's';
+                poop.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+
+                const brightness = 0.8 + Math.random() * 0.5;
+                poop.style.filter = `drop-shadow(2px 8px 8px rgba(0,0,0,0.8)) brightness(${brightness})`;
+
+                document.body.appendChild(poop);
+
+                poop.addEventListener('animationend', function() {
+                    poop.remove();
+                });
+            }
+
+            function startPoopRain() {
+                const POOP_COUNT = 110;
+                for (let i = 0; i < POOP_COUNT; i++) {
+                    setTimeout(() => createPoop(), i * 28);
+                }
+                for (let i = 0; i < 35; i++) {
+                    setTimeout(() => createPoop(), 750 + i * 40);
+                }
+            }
+
+            function castPoopCurse() {
+                let victimName = nameInput.value.trim();
+                if (victimName === '') {
+                    victimName = 'Аноним';
+                }
+
+                // Меняем содержимое кнопки: имя появляется прямо в ней
+                castBtn.innerHTML = `
+                    <span>💩</span>
+                    <span class="victim-name">${escapeHtml(victimName)}</span>
+                    <span>💩</span>
+                `;
+
+                // Запускаем дождь из какашек
+                startPoopRain();
+
+                // Анимация нажатия
+                castBtn.style.transform = 'translateY(8px)';
+                setTimeout(() => {
+                    castBtn.style.transform = 'translateY(0)';
+                }, 80);
+
+                cursed = true;
+            }
+
+            // Простая защита от XSS при вставке имени в HTML
+            function escapeHtml(str) {
+                return str.replace(/[&<>"']/g, function(m) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;'
+                    }[m];
+                });
+            }
+
+            castBtn.addEventListener('click', castPoopCurse);
+
+            nameInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    castPoopCurse();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
